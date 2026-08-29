@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>KCST Exam Revision</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f3f6fa;
+      color: #1f2937;
+      line-height: 1.55;
+    }
+
+    header {
+      background: linear-gradient(135deg, #073b66, #0b6fa4);
+      color: white;
+      padding: 28px 18px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 25px;
+    }
+
+    header p {
+      margin: 7px 0 0;
+      opacity: .9;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: auto;
+      padding: 15px;
+    }
+
+    .search-box {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: #f3f6fa;
+      padding: 10px 0;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 13px 16px;
+      border: 1px solid #ccd6e0;
+      border-radius: 12px;
+      font-size: 16px;
+      outline: none;
+      background: white;
+    }
+
+    .section {
+      background: white;
+      margin: 18px 0;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, .07);
+    }
+
+    .section-title {
+      background: #e8f2f9;
+      color: #073b66;
+      padding: 14px 16px;
+      font-size: 19px;
+      font-weight: bold;
+      border-left: 6px solid #0b6fa4;
+    }
+
+    .card {
+      padding: 15px 16px;
+      border-bottom: 1px solid #edf0f3;
+    }
+
+    .card:last-child {
+      border-bottom: none;
+    }
+
+    .question {
+      color: #073b66;
+      font-size: 17px;
+      font-weight: bold;
+      margin-bottom: 7px;
+    }
+
+    .answer {
+      font-size: 15px;
+    }
+
+    .highlight {
+      background: #fff4c2;
+      padding: 2px 5px;
+      border-radius: 4px;
+      font-weight: bold;
+    }
+
+    .memory {
+      background: #eef8ee;
+      border-left: 5px solid #2e8b57;
+      padding: 11px;
+      margin-top: 10px;
+      border-radius: 7px;
+    }
+
+    .exam {
+      background: #fff8e7;
+      border-left: 5px solid #e5a000;
+      padding: 11px;
+      margin-top: 10px;
+      border-radius: 7px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+      font-size: 14px;
+    }
+
+    th {
+      background: #dcecf7;
+      color: #073b66;
+    }
+
+    th,
+    td {
+      border: 1px solid #cbd5df;
+      padding: 9px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      padding: 15px;
+    }
+
+    .quick {
+      background: #f7fafc;
+      border: 1px solid #dce4eb;
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .quick b {
+      display: block;
+      color: #073b66;
+      font-size: 18px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 15px 0;
+    }
+
+    button {
+      border: 0;
+      border-radius: 9px;
+      padding: 11px 15px;
+      cursor: pointer;
+      background: #073b66;
+      color: white;
+      font-size: 14px;
+      transition: background 0.1s;
+    }
+
+    button:hover {
+      opacity: .9;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 25px 10px;
+      color: #687585;
+      font-size: 13px;
+    }
+
+    /* ===== SCROLL TO TOP BUTTON (FLOATING, BOTTOM-RIGHT) ===== */
+    .scroll-top-btn {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      z-index: 999;
+      background: #073b66;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 56px;
+      height: 56px;
+      font-size: 28px;
+      line-height: 1;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+      transition: opacity 0.2s, transform 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.9);
+    }
+
+    .scroll-top-btn.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1);
+    }
+
+    .scroll-top-btn:hover {
+      background: #0b6fa4;
+      transform: scale(1.05);
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 21px;
+      }
+      .question {
+        font-size: 16px;
+      }
+      table {
+        font-size: 13px;
+      }
+      th,
+      td {
+        padding: 7px;
+      }
+      .scroll-top-btn {
+        width: 48px;
+        height: 48px;
+        font-size: 24px;
+        bottom: 20px;
+        right: 20px;
+      }
+    }
+
+    @media print {
+      body {
+        background: white;
+      }
+      .search-box,
+      .buttons,
+      .scroll-top-btn {
+        display: none !important;
+      }
+      .section {
+        box-shadow: none;
+        border: 1px solid #ddd;
+        break-inside: avoid;
+      }
+      header {
+        background: #073b66;
+      }
+    }
+
+    /* ---- mobile button visibility: hide extra buttons on small screens ---- */
+    /* by default all buttons are visible, we hide the extras on mobile */
+    .buttons .hide-on-mobile {
+      display: inline-block;
+    }
+
+    @media (max-width: 700px) {
+      .buttons .hide-on-mobile {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <marquee behavior="alternate">
+      <h1><span style="font-size: 34px;"><b>KCST Media Technology</b></span></h1>
+    </marquee>
+    <br>
+    <h1>📚 Accounting + GST + Income Tax</h1>
+    <p>⭐ Repeated Exam Questions – Golden Wings Areekode</p>
+  </header>
+
+  <div class="container">
+    <!-- BUTTONS: only Print is always visible; other buttons get .hide-on-mobile -->
+    <div class="buttons">
+      <!-- Print button: always visible (no hide class) -->
+      <button onclick="window.print()">🖨️ Print / Save as PDF</button>
+
+      <!-- all other buttons: hidden on mobile via .hide-on-mobile -->
+      <button class="hide-on-mobile" onclick="alert('If you have any questions, encounter any issues, or would like to provide feedback, our HelpDesk is happy to assist you!                      Please Call 96 333 151 77')">Help Desk</button>
+      <button class="hide-on-mobile" onclick="window.open('https://sayyidkcst.github.io/kcstcodebank/', '_blank')">KCST Code Bank</button>
+      <button class="hide-on-mobile" onclick="window.open('https://sayyidkcst.github.io/-KCST_GST_Learn/index.html', '_blank')">GST Practice</button>
+      <button class="hide-on-mobile" onclick="window.open('https://sites.google.com/view/kcst-service/downloads', '_blank')">Software Gallery</button>
+
+      <a class="hide-on-mobile" href="https://wa.me/919633315177" target="_blank" style="text-decoration:none;">
+        <button style="background-color:#25D366; color:white; padding:12px 24px; border:none; border-radius:5px; font-size:16px; cursor:pointer;">
+          Chat to KCST on WhatsApp
+        </button>
+      </a>
+    </div>
+
+    <div class="search-box">
+      <input type="text" id="search" placeholder="🔍 Search questions...">
+    </div>
+
+    <!-- ACCOUNTING -->
+    <div class="section">
+      <div class="section-title">📘 PART A — ACCOUNTING</div>
+      <div class="card">
+        <div class="question">1. What is Accounting?</div>
+        <div class="answer">
+          Accounting is the systematic process of <b>recording, classifying, summarizing, analyzing and interpreting</b> financial transactions of a business.
+        </div>
+        <div class="memory">🧠 Accounting = Record → Classify → Summarize → Analyze → Interpret</div>
+      </div>
+      <div class="card">
+        <div class="question">2. Explain Asset &amp; Liability</div>
+        <table>
+          <tr><th>Asset</th><th>Liability</th></tr>
+          <tr><td>Something owned or controlled by a business.</td><td>Amount owed by the business.</td></tr>
+          <tr><td>Cash, Building, Machinery</td><td>Loan, Creditors, Outstanding Expenses</td></tr>
+        </table>
+        <div class="memory">Asset = What business <b>owns</b><br>Liability = What business <b>owes</b></div>
+      </div>
+      <div class="card">
+        <div class="question">3. What is Outstanding Expense?</div>
+        <div class="answer">
+          An outstanding expense is an expense that has been <b>incurred but not yet paid</b>.<br><br>
+          Example: March salary ₹20,000 is unpaid.
+        </div>
+        <div class="memory">Treatment: Add to Expense + Show as Current Liability</div>
+      </div>
+      <div class="card">
+        <div class="question">4. What is Accrued Income?</div>
+        <div class="answer">
+          Accrued income is income that has been <b>earned but not yet received</b>.<br><br>
+          Example: Interest earned ₹5,000 but not received.
+        </div>
+        <div class="memory">Treatment: Add to Income + Show as Current Asset</div>
+      </div>
+      <div class="card">
+        <div class="question">5. Examples</div>
+        <b>Intangible Assets:</b>
+        <ul><li>Goodwill</li><li>Patent</li><li>Copyright</li><li>Trademark</li><li>Software</li></ul>
+        <b>Indirect Expenses:</b>
+        <ul><li>Salary</li><li>Rent</li><li>Electricity</li><li>Advertisement</li><li>Insurance</li><li>Depreciation</li></ul>
+      </div>
+      <div class="card">
+        <div class="question">6. Current Asset vs Non-Current Asset</div>
+        <table>
+          <tr><th>Current Asset</th><th>Non-Current Asset</th></tr>
+          <tr><td>Short-term</td><td>Long-term</td></tr>
+          <tr><td>Cash, Bank, Debtors, Stock</td><td>Building, Machinery, Furniture, Vehicle</td></tr>
+        </table>
+        <div class="memory">Current = Short term<br>Non-Current = Long term</div>
+      </div>
+      <div class="card">
+        <div class="question">7. Purpose of Balance Sheet</div>
+        <div class="answer">The Balance Sheet shows the <b>financial position of a business on a particular date</b>.</div>
+        <div class="memory">Assets = Liabilities + Capital</div>
+      </div>
+      <div class="card">
+        <div class="question">8. Contents of Partnership Deed</div>
+        <ol>
+          <li>Name of the firm</li><li>Names and addresses of partners</li><li>Nature of business</li>
+          <li>Capital contribution</li><li>Profit/loss sharing ratio</li><li>Interest on capital</li>
+          <li>Interest on drawings</li><li>Salary/commission to partners</li><li>Admission/retirement of partners</li>
+          <li>Rights and duties</li><li>Dissolution rules</li>
+        </ol>
+      </div>
+      <div class="card">
+        <div class="question">9. What is Partnership?</div>
+        <div class="answer">Partnership is a relationship between persons who agree to share the profits of a business carried on by all or any one of them acting for all.</div>
+      </div>
+      <div class="card">
+        <div class="question">10. Explain BRS</div>
+        <div class="answer">
+          <b>BRS = Bank Reconciliation Statement.</b><br>
+          It reconciles the difference between the bank balance shown in the <b>Cash Book</b> and the <b>Bank Statement/Pass Book</b>.
+        </div>
+        <div class="memory">Common reasons: Unpresented cheques, uncleared cheques, bank charges, direct deposits, bank interest and errors.</div>
+      </div>
+    </div>
+
+    <!-- GST -->
+    <div class="section">
+      <div class="section-title">🇮🇳 PART B — GST</div>
+      <div class="card">
+        <div class="question">11. Chairman of GST Council</div>
+        <div class="answer">The Union Finance Minister is the Chairman of the GST Council.<br><br><b>Currently: Smt. Nirmala Sitharaman</b></div>
+      </div>
+      <div class="card">
+        <div class="question">12. Types of GST</div>
+        <table>
+          <tr><th>GST</th><th>Meaning</th><th>Application</th></tr>
+          <tr><td>CGST</td><td>Central Goods and Services Tax</td><td>Intra-State</td></tr>
+          <tr><td>SGST</td><td>State Goods and Services Tax</td><td>Intra-State</td></tr>
+          <tr><td>IGST</td><td>Integrated Goods and Services Tax</td><td>Inter-State</td></tr>
+          <tr><td>UTGST</td><td>Union Territory GST</td><td>Applicable intra-UT supplies</td></tr>
+        </table>
+        <div class="memory">Same State → CGST + SGST/UTGST<br>Different State → IGST</div>
+      </div>
+      <div class="card">
+        <div class="question">13. Types of Taxes in India</div>
+        <b>Direct Tax:</b> Tax paid directly by the taxpayer.<br>Example: Income Tax
+        <br><br>
+        <b>Indirect Tax:</b> Tax collected through suppliers from customers.<br>Example: GST
+      </div>
+      <div class="card">
+        <div class="question">14. State Code</div>
+        <div class="answer">GSTIN begins with a 2-digit State/UT code.</div>
+        <table>
+          <tr><th>State</th><th>Code</th></tr>
+          <tr><td>Kerala</td><td><b>32</b></td></tr>
+          <tr><td>Tamil Nadu</td><td><b>33</b></td></tr>
+          <tr><td>Karnataka</td><td><b>29</b></td></tr>
+          <tr><td>Maharashtra</td><td><b>27</b></td></tr>
+          <tr><td>Delhi</td><td><b>07</b></td></tr>
+          <tr><td>West Bengal</td><td><b>19</b></td></tr>
+          <tr><td>Uttar Pradesh</td><td><b>09</b></td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <div class="question">15. Contents of Tax Invoice</div>
+        <ul>
+          <li>Supplier name, address and GSTIN</li><li>Invoice number and date</li>
+          <li>Recipient details/GSTIN where applicable</li><li>HSN/SAC</li>
+          <li>Description of goods/services</li><li>Quantity and UQC</li>
+          <li>Taxable value</li><li>GST rate</li><li>CGST / SGST / IGST</li>
+          <li>Total invoice value</li><li>Signature/digital signature where applicable</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="question">16. Difference between RCM &amp; FCM</div>
+        <table>
+          <tr><th>RCM</th><th>FCM</th></tr>
+          <tr><td>Reverse Charge Mechanism</td><td>Forward Charge Mechanism</td></tr>
+          <tr><td>Recipient is liable in specified cases</td><td>Supplier charges/has tax liability normally</td></tr>
+        </table>
+        <div class="memory">RCM → Recipient<br>FCM → Supplier</div>
+      </div>
+      <div class="card">
+        <div class="question">17. What is UOM &amp; UQC?</div>
+        <div class="answer">
+          <b>UOM</b> = Unit of Measurement<br>Examples: Kg, Litre, Metre, Piece
+          <br><br>
+          <b>UQC</b> = Unique Quantity Code<br>Examples: KGS, LTR, NOS, MTR
+        </div>
+      </div>
+      <div class="card">
+        <div class="question">18. What is SAC?</div>
+        <div class="answer"><b>SAC = Services Accounting Code</b>.<br>It is used for classification of services under GST.</div>
+        <div class="memory">HSN → Goods<br>SAC → Services</div>
+      </div>
+      <div class="card">
+        <div class="question">19. Inter-State vs Intra-State Supply</div>
+        <table>
+          <tr><th>Intra-State</th><th>Inter-State</th></tr>
+          <tr><td>Same State/UT</td><td>Different States/UTs</td></tr>
+          <tr><td>CGST + SGST/UTGST</td><td>IGST</td></tr>
+          <tr><td>Kerala → Kerala</td><td>Kerala → Karnataka</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <div class="question">20. P&amp;L Account vs Balance Sheet</div>
+        <table>
+          <tr><th>P&amp;L Account</th><th>Balance Sheet</th></tr>
+          <tr><td>Shows profit/loss</td><td>Shows financial position</td></tr>
+          <tr><td>Income and expenses</td><td>Assets, liabilities and capital</td></tr>
+          <tr><td>For a period</td><td>On a particular date</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <div class="question">21. HSN &amp; SAC</div>
+        <div class="memory"><b>HSN → GOODS</b><br><b>SAC → SERVICES</b></div>
+      </div>
+      <div class="card">
+        <div class="question">22. GST Rates in India</div>
+        <div class="answer">Common main GST slabs:</div>
+        <div class="quick-grid">
+          <div class="quick"><b>0%</b>Nil</div>
+          <div class="quick"><b>5%</b>GST</div>
+          <div class="quick"><b>12%</b>GST</div>
+          <div class="quick"><b>18%</b>GST</div>
+          <div class="quick"><b>28%</b>GST</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="question">23. Input &amp; Output Devices</div>
+        <table>
+          <tr><th>Input Devices</th><th>Output Devices</th></tr>
+          <tr><td>Keyboard</td><td>Monitor</td></tr>
+          <tr><td>Mouse</td><td>Printer</td></tr>
+          <tr><td>Scanner</td><td>Speaker</td></tr>
+          <tr><td>Microphone</td><td>Projector</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <div class="question">24. GSTIN</div>
+        <div class="answer">
+          <b>GSTIN = Goods and Services Tax Identification Number</b><br>
+          It is a <b>15-character alphanumeric number</b>.<br><br>
+          Example: <b>32ABCDE1234F1Z5</b>
+        </div>
+      </div>
+      <div class="card">
+        <div class="question">25. PAN Card &amp; Structure</div>
+        <div class="answer">
+          <b>PAN = Permanent Account Number</b><br>
+          PAN contains <b>10 alphanumeric characters</b>.<br><br>
+          Example: <b>ABCDE1234F</b><br><br>
+          General structure: <b>AAAAA 0000 A</b>
+        </div>
+      </div>
+      <div class="card">
+        <div class="question">26. GST Registration</div>
+        <div class="answer">GST registration is required when a person becomes liable under applicable GST turnover provisions or falls under specified compulsory-registration categories.</div>
+      </div>
+      <div class="card">
+        <div class="question">27. Composition Scheme</div>
+        <div class="answer">The Composition Scheme is a simplified GST scheme for eligible small taxpayers.</div>
+        <ul>
+          <li>Simple compliance</li><li>Tax at prescribed composition rates</li>
+          <li>Generally cannot collect GST separately</li><li>Generally cannot claim regular ITC</li>
+          <li>Subject to scheme conditions</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="question">28. Presumptive Taxation</div>
+        <div class="answer">Under presumptive taxation, eligible taxpayers calculate income at prescribed rates instead of detailed actual-income calculation, subject to conditions.</div>
+        <div class="memory">44AD → Business<br>44ADA → Certain Professionals<br>44AE → Goods Carriage</div>
+      </div>
+      <div class="card">
+        <div class="question">29. E-Way Bill</div>
+        <div class="answer"><b>E-Way Bill = Electronic Way Bill</b><br>It is an electronic document used for movement of goods in specified GST circumstances.</div>
+        <div class="memory">🚚 E-Way Bill → Movement of Goods</div>
+      </div>
+    </div>
+
+    <!-- RETURNS -->
+    <div class="section">
+      <div class="section-title">📅 30. GST RETURNS &amp; DUE DATES ⭐⭐⭐</div>
+      <div class="card">
+        <table>
+          <tr><th>Return/Form</th><th>Purpose</th><th>General Due Date</th></tr>
+          <tr><td><b>GSTR-1</b></td><td>Outward supplies</td><td>11th of next month – monthly</td></tr>
+          <tr><td><b>GSTR-1 QRMP</b></td><td>Quarterly outward supplies</td><td>13th after quarter</td></tr>
+          <tr><td><b>GSTR-3B</b></td><td>Summary return + tax payment</td><td>20th of next month – monthly</td></tr>
+          <tr><td><b>GSTR-3B QRMP</b></td><td>Quarterly return</td><td>22nd / 24th after quarter</td></tr>
+          <tr><td><b>CMP-08</b></td><td>Composition tax payment statement</td><td>18th after quarter</td></tr>
+          <tr><td><b>GSTR-4</b></td><td>Annual return – composition taxpayers</td><td>Generally 30 April following FY</td></tr>
+          <tr><td><b>GSTR-9</b></td><td>Annual return</td><td>Generally 31 December following FY</td></tr>
+        </table>
+        <div class="exam">⚠️ <b>Exam Note:</b> Government notifications can change due dates. For actual filing, always verify the current due date.</div>
+      </div>
+    </div>
+
+    <!-- INCOME TAX -->
+    <div class="section">
+      <div class="section-title">💰 PART C — INCOME TAX</div>
+      <div class="card">
+        <div class="question">31. Assessee, Previous Year &amp; Assessment Year</div>
+        <b>Assessee:</b><br>A person liable to pay tax or any amount under Income Tax law.
+        <br><br>
+        <b>Previous Year (PY):</b><br>Year in which income is earned.
+        <br><br>
+        <b>Assessment Year (AY):</b><br>Year in which previous year's income is assessed/filed.
+        <div class="memory">PY 2025–26 → AY 2026–27<br><br>PY = Income Earned<br>AY = Income Assessed</div>
+      </div>
+      <div class="card">
+        <div class="question">32. ITR-4 &amp; Due Date</div>
+        <div class="answer">
+          <b>ITR-4 (Sugam)</b> is applicable to eligible taxpayers including certain resident individuals, HUFs and firms other than LLPs with qualifying income and presumptive income.
+          <br><br>
+          For <b>AY 2026–27</b>, the current stated due date is <b>31 August 2026</b>.
+        </div>
+      </div>
+    </div>
+
+    <!-- BUSINESS -->
+    <div class="section">
+      <div class="section-title">🏢 PART D — BUSINESS</div>
+      <div class="card">
+        <div class="question">33. What is Business &amp; Its Types?</div>
+        <div class="answer">Business is an economic activity involving production, purchase, sale or provision of goods/services with an objective of earning income or profit.</div>
+        <div class="quick-grid">
+          <div class="quick"><b>Manufacturing</b>Production</div>
+          <div class="quick"><b>Trading</b>Buying &amp; Selling</div>
+          <div class="quick"><b>Service</b>Providing Services</div>
+          <div class="quick"><b>Mixed</b>Combination</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="question">34. Direct Tax vs Indirect Tax</div>
+        <table>
+          <tr><th>Direct Tax</th><th>Indirect Tax</th></tr>
+          <tr><td>Paid directly by taxpayer</td><td>Collected through supplier</td></tr>
+          <tr><td>Income Tax</td><td>GST</td></tr>
+          <tr><td>Corporate Tax</td><td>Customs Duty</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- DEFINITIONS -->
+    <div class="section">
+      <div class="section-title">📖 PART E — IMPORTANT GST DEFINITIONS ⭐</div>
+      <div class="card">
+        <table>
+          <tr><th>Term</th><th>Easy Meaning</th></tr>
+          <tr><td><b>Supplier</b></td><td>Person supplying goods/services</td></tr>
+          <tr><td><b>Recipient</b></td><td>Person receiving goods/services</td></tr>
+          <tr><td><b>Outward Supply</b></td><td>Supply made by a person</td></tr>
+          <tr><td><b>Inward Supply</b></td><td>Supply received by a person</td></tr>
+          <tr><td><b>Taxable Value</b></td><td>Value on which GST is calculated</td></tr>
+          <tr><td><b>Invoice Value</b></td><td>Total value shown in invoice</td></tr>
+          <tr><td><b>Taxable Goods</b></td><td>Goods on which GST is applicable</td></tr>
+          <tr><td><b>Consideration</b></td><td>Payment/value given for a supply</td></tr>
+          <tr><td><b>Supply</b></td><td>Supply covered by GST law</td></tr>
+          <tr><td><b>Goods</b></td><td>Movable property other than money and securities, subject to GST definition</td></tr>
+          <tr><td><b>Services</b></td><td>Anything other than goods, money and securities, subject to GST definition</td></tr>
+          <tr><td><b>Place of Business</b></td><td>Location from which business is carried out</td></tr>
+          <tr><td><b>Principal Place of Business</b></td><td>Main place of business specified in GST registration</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- BLOCKED CREDIT -->
+    <div class="section">
+      <div class="section-title">🚫 36. BLOCKED CREDITS</div>
+      <div class="card">
+        <div class="answer">Blocked credit means <b>Input Tax Credit (ITC) that cannot be claimed</b> because it is specifically restricted under GST law.</div>
+        <br><b>Examples may include:</b>
+        <ul>
+          <li>Specified motor vehicles</li><li>Certain food and beverages</li>
+          <li>Club membership</li><li>Personal consumption</li>
+          <li>Certain construction-related expenses</li><li>Certain works contract expenses</li>
+        </ul>
+        <div class="memory">🧠 Blocked Credit = ITC specifically disallowed by GST law</div>
+      </div>
+    </div>
+
+    <!-- PURPOSE -->
+    <div class="section">
+      <div class="section-title">🎯 37. PURPOSE OF ACCOUNTING</div>
+      <div class="card">
+        <ol>
+          <li>Record business transactions</li><li>Determine profit or loss</li>
+          <li>Know financial position</li><li>Control business expenses</li>
+          <li>Support decision-making</li><li>Calculate tax liability</li>
+          <li>Detect errors</li><li>Provide information to stakeholders</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- ADJUSTMENTS -->
+    <div class="section">
+      <div class="section-title">🧮 38. VARIOUS ACCOUNTING ADJUSTMENTS ⭐⭐⭐</div>
+      <div class="card">
+        <table>
+          <tr><th>Adjustment</th><th>Treatment</th></tr>
+          <tr><td>Outstanding Expense</td><td>Add to Expense + Current Liability</td></tr>
+          <tr><td>Prepaid Expense</td><td>Deduct from Expense + Current Asset</td></tr>
+          <tr><td>Accrued Income</td><td>Add to Income + Current Asset</td></tr>
+          <tr><td>Income Received in Advance</td><td>Deduct from Income + Current Liability</td></tr>
+          <tr><td>Depreciation</td><td>Expense in P&amp;L + Deduct from Asset</td></tr>
+          <tr><td>Bad Debts</td><td>Expense + Deduct from Debtors</td></tr>
+          <tr><td>Provision for Doubtful Debts</td><td>Expense + Deduct from Debtors</td></tr>
+          <tr><td>Closing Stock</td><td>Trading A/c + Current Asset</td></tr>
+          <tr><td>Interest on Capital</td><td>Expense + Add to Capital</td></tr>
+          <tr><td>Interest on Drawings</td><td>Income + Deduct from Capital</td></tr>
+          <tr><td>Commission Receivable</td><td>Income + Current Asset</td></tr>
+          <tr><td>Commission Payable</td><td>Expense + Current Liability</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- SUPER REVISION -->
+    <div class="section">
+      <div class="section-title">🧠 5-MINUTE SUPER REVISION</div>
+      <div class="quick-grid">
+        <div class="quick"><b>ASSET</b>What business owns</div>
+        <div class="quick"><b>LIABILITY</b>What business owes</div>
+        <div class="quick"><b>HSN</b>Goods</div>
+        <div class="quick"><b>SAC</b>Services</div>
+        <div class="quick"><b>RCM</b>Recipient pays</div>
+        <div class="quick"><b>FCM</b>Supplier pays</div>
+        <div class="quick"><b>GSTIN</b>15 Characters</div>
+        <div class="quick"><b>PAN</b>10 Characters</div>
+        <div class="quick"><b>PY</b>Income Earned</div>
+        <div class="quick"><b>AY</b>Income Assessed</div>
+        <div class="quick"><b>44AD</b>Business</div>
+        <div class="quick"><b>44ADA</b>Profession</div>
+      </div>
+      <div class="card">
+        <div class="memory"><b>GST:</b><br>Same State → CGST + SGST<br>Different State → IGST</div>
+        <div class="memory"><b>ADJUSTMENTS:</b><br>Outstanding → Add + Liability<br>Prepaid → Less + Asset<br>Accrued Income → Add + Asset<br>Advance Income → Less + Liability</div>
+      </div>
+    </div>
+
+    <!-- IMPORTANT -->
+    <div class="section">
+      <div class="section-title">🔥 HIGH-PRIORITY QUESTIONS</div>
+      <div class="card">
+        <div class="exam">
+          <b>Study these first if the exam is very near:</b>
+          <br><br>
+          1. Accounting definition<br>2. Assets &amp; Liabilities<br>3. Outstanding Expense &amp; Accrued Income<br>
+          4. Current vs Non-Current Assets<br>5. Balance Sheet<br>6. BRS<br>7. Types of GST<br>
+          8. RCM vs FCM<br>9. HSN vs SAC<br>10. Interstate vs Intrastate<br>11. GSTIN &amp; PAN<br>
+          12. GST Registration<br>13. Composition Scheme<br>14. E-Way Bill<br>15. GST Return Due Dates<br>
+          16. Previous Year &amp; Assessment Year<br>17. ITR-4<br>18. Direct vs Indirect Tax<br>
+          19. GST Definitions<br>20. Accounting Adjustments
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      📚 Accounting + GST + Income Tax Exam Revision Sheet<br>
+      SAYYID SHEREEF KC - KCST Media Technology
+    </div>
+  </div>
+
+  <!-- Floating scroll-to-top button (bottom-right) -->
+  <button class="scroll-top-btn" id="scrollTopBtn" aria-label="Scroll to top">⬆</button>
+
+  <script>
+    // ----- SEARCH -----
+    const searchBox = document.getElementById('search');
+    searchBox.addEventListener('input', function () {
+      const value = this.value.toLowerCase().trim();
+      document.querySelectorAll('.card').forEach(card => {
+        const text = card.innerText.toLowerCase();
+        card.style.display = (value === '' || text.includes(value)) ? '' : 'none';
+      });
+    });
+
+    // ----- FLOATING TOP BUTTON (appears on scroll) -----
+    const scrollBtn = document.getElementById('scrollTopBtn');
+
+    window.addEventListener('scroll', function () {
+      if (window.scrollY > 300) {
+        scrollBtn.classList.add('visible');
+      } else {
+        scrollBtn.classList.remove('visible');
+      }
+    });
+
+    scrollBtn.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
